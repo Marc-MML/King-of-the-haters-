@@ -512,9 +512,9 @@ const FILM = [
  {v:"compte",p:[["They made something.","They made something.",4],["You made an account.","You made an account.",4]]},
  {v:"rien",p:[["No skills.","No skills.",2],["No mercy.","No mercy.",2],["No job.","No job.",4]]},
 // les recompenses : de vrais commentaires recus, sans pseudo ; c = categorie, q = qui, 0/5 pour tout le monde
- {v:"prix",c:"Best First Impression",q:"A real comment",p:[["It looks really bad.","It looks really bad.",6]]},
- {v:"prix",c:"Lifetime Achievement",q:"Another real comment",p:[["This is the most pathetic thing I have ever seen in my life.","This is the most pathetic thing I have ever seen in my life.",8]]},
- {v:"prix",c:"Best Foreign Word",q:"A moderation robot",p:[["Disallowed word.","Disallowed word.",6]]},
+ {v:"prix",o:"pouce",c:"Best First Impression",q:"A real comment",p:[["It looks really bad.","It looks really bad.",8]]},
+ {v:"prix",o:"coupe",c:"Lifetime Achievement",q:"Another real comment",p:[["This is the most pathetic thing I have ever seen in my life.","This is the most pathetic thing I have ever seen in my life.",8]]},
+ {v:"prix",o:"robot",c:"Best Original Story",q:"Still a real comment",p:[["Bro's so mad no one play his ai games he has to generate a game about it lol.","Bro's so mad no one play his ai games he has to generate a game about it lol.",8]]},
  {v:"pouce",p:[["Every dream needs a downvote.","Every dream needs a downvote.",4]]},
  {v:"roi",p:[["Become the","Become the",2],["King of Haters","King of Haters",6]]}];
 // dernier message de l'auteur, juste avant qu'il supprime son post : un par jeu, et des communs
