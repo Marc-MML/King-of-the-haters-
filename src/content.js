@@ -511,6 +511,7 @@ const FILM = [
  {v:"lit",p:[["Break dreams.","Brise des rêves.",4],["From your bed.","Depuis ton lit.",4]]},
  {v:"compte",p:[["They made something.","They made something.",4],["You made an account.","You made an account.",4]]},
  {v:"rien",p:[["No skills.","No skills.",2],["No mercy.","No mercy.",2],["No job.","No job.",4]]},
+ {v:"vrai",p:[["Made by AI.","Made by AI.",4],["Based on true comments.","Based on true comments.",4]]},
 // les recompenses : de vrais commentaires recus, sans pseudo ; c = categorie, q = qui, 0/5 pour tout le monde
  {v:"prix",o:"pouce",c:"Best First Impression",q:"A real comment",p:[["It looks really bad.","It looks really bad.",8]]},
  {v:"prix",o:"coupe",c:"Lifetime Achievement",q:"Another real comment",p:[["This is the most pathetic thing I have ever seen in my life.","This is the most pathetic thing I have ever seen in my life.",8]]},

@@ -173,7 +173,7 @@ const PLAN={
  juge:()=>`<div class="f-gros bas">${visage('idea_guy',0)}</div>`,
  lit:()=>`<img class="f-image" alt="" src="${IMAGES.moss||IMAGE}">`,
  compte:()=>`<div class="f-duo">${visage('pondside_otis',1)}${visage('between_jobs_2007',0)}</div>`,
- rien:()=>'',
+ rien:()=>'',vrai:()=>'',
  prix:()=>`<div class="f-spot"></div><div class="f-spot deux"></div>`,
  pouce:()=>`<div class="f-bas">${visage('cumulus_nina',2)}</div><b class="f-pouce">▼</b>`,
  roi:()=>`<div class="soleil"></div><div class="f-roi">${visage('menu_since_2016',0)}<svg class="couronne" viewBox="0 0 64 40">${P('M8 36L3 8l15 12L32 3l14 17L61 8l-5 28z','#ffc928',N,2.500)}${O(32,25,4,'#c21d4e')}</svg></div>`};
