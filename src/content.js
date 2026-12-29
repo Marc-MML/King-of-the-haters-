@@ -61,6 +61,7 @@ const REPLIQUES = { // theme : les vacheries qui collent, piochees a tour de rol
   ["Constructive? I'm more in demolition.", "Constructif ? Moi je suis plutôt dans la démolition."]],
  critique:[
   ["Sorry, it'd be quicker to rewrite Wikipedia.", "Désolé, mais c'est plus rapide de recréer Wikipédia."],
+  ["This is the most pathetic thing I have ever seen in my life.", "C'est le truc le plus pathétique que j'ai vu de ma vie.", ["The most? In your whole life? I've never come first before.", "Le plus ? De toute ta vie ? C'est la première fois que je suis premier."]],
   ["Constructive? You don't renovate a crater.", "Constructive ? On rénove pas un cratère."],
   ["Constructive: build something else.", "Constructive : construis autre chose."],
   ["I had a list. My printer resigned.", "J'avais fait une liste. Mon imprimante a démissionné."],
