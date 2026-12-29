@@ -174,8 +174,11 @@ const PLAN={
  lit:()=>`<img class="f-image" alt="" src="${IMAGES.moss||IMAGE}">`,
  compte:()=>`<div class="f-duo">${visage('pondside_otis',1)}${visage('between_jobs_2007',0)}</div>`,
  rien:()=>'',
+ prix:()=>`<div class="f-spot"></div><div class="f-spot deux"></div>`,
  pouce:()=>`<div class="f-bas">${visage('cumulus_nina',2)}</div><b class="f-pouce">▼</b>`,
  roi:()=>`<div class="soleil"></div><div class="f-roi">${visage('menu_since_2016',0)}<svg class="couronne" viewBox="0 0 64 40">${P('M8 36L3 8l15 12L32 3l14 17L61 8l-5 28z','#ffc928',N,2.500)}${O(32,25,4,'#c21d4e')}</svg></div>`};
+const RAMEAU=`<svg class="rameau" viewBox="0 0 60 150" aria-hidden="true"><path d="M52 145Q4 112 14 40 17 20 30 6" fill="none" stroke="#ffc928" stroke-width="3"/>${[[44,134,-62],[30,120,-48],[20,102,-32],[14,82,-16],[13,61,-2],[16,41,12],[23,23,28]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})" fill="#ffc928"><path d="M0 0Q-14-6-13-24 1-17 0 0z"/><path d="M2 0Q16-4 18-21 4-16 2 0z"/></g>`).join('')}</svg>`;
+const laureat=e=>`<div class="laureat">${RAMEAU}<div><small>${H(e.c)}</small><p>“${H(e.p[0][0])}”</p><div class="notes" role="img" aria-label="0/5">${[0,1,2,3,4].map(i=>`<svg viewBox="0 0 24 24" style="animation-delay:${.25+i*.09}s"><path d="M12 2.500l2.900 6.200 6.800.800-5 4.600 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.600 6.800-.800z" fill="none" stroke="#ffc928" stroke-width="1.700" stroke-linejoin="round"/></svg>`).join('')}<b>0/5</b></div><cite>${H(e.q)}</cite></div>${RAMEAU}</div>`;
 let filmEnCours=0,bande=null;
 function couverture(){filmEnCours=1;const z=$('#film');z.hidden=false;z.className='attente';z.innerHTML=`<p>${UI.presente[0]}</p><button class="lire" data-film="go" aria-label="${T('lancer')}">▶</button><button class="saute" data-film="non">${T('passer')} ›</button>`}
 function finFilm(){filmEnCours=0;if(bande){try{bande.g.gain.setTargetAtTime(0,OREILLE.c.currentTime,.12);bande.s.stop(OREILLE.c.currentTime+.8)}catch{}bande=null}E.film=1;garder();const z=$('#film');z.className='sortie';setTimeout(()=>{if(!filmEnCours){z.hidden=true;z.innerHTML=''}},500)}
@@ -183,8 +186,8 @@ async function filmer(){const n=filmEnCours=Date.now(),z=$('#film');z.hidden=fal
  if(!E.muet&&typeof AudioContext!=='undefined'){try{oreille();await Promise.race([pret,new Promise(r=>setTimeout(r,2500))]);if(filmEnCours!==n)return;const c=OREILLE.c;await c.resume();t0=performance.now()+250;if(TAMPONS.film){const s=c.createBufferSource(),g=c.createGain();s.buffer=TAMPONS.film[0];g.gain.value=.5;s.connect(g).connect(c.destination);s.start(c.currentTime+.25);bande={s,g}}}catch{}}
  let t=t0;const a=(quand,f)=>setTimeout(()=>{if(filmEnCours===n)f()},quand-performance.now());
  FILM.forEach((e,i)=>{e.p.forEach((m,k)=>{a(t,()=>{if(!k){z.className='joue f-'+e.v;z.innerHTML=`<div class="plan">${PLAN[e.v]()}</div><div class="phrases"></div><button class="saute" data-film="non">${T('passer')} ›</button>`}
-   z.dataset.k=k;const b=document.createElement('p');b.textContent=m[0];z.querySelector('.phrases').append(b);son(i===FILM.length-1&&k?'ko':'touche')});t+=m[2]*TEMPS*1000})});
+   z.dataset.k=k;if(e.c){z.querySelector('.phrases').innerHTML=laureat(e);setTimeout(()=>{if(filmEnCours===n)son('modo')},780)}else{const b=document.createElement('p');b.textContent=m[0];z.querySelector('.phrases').append(b)}son(i===FILM.length-1&&k?'ko':'touche')});t+=m[2]*TEMPS*1000})});
  a(t+300,finFilm)}
-$('#film').onclick=e=>{const b=e.target.closest('[data-film]');if(b)b.dataset.film==='go'?filmer():finFilm()};
+$('#film').onclick=e=>{const b=e.target.closest('[data-film]');if(b?.dataset.film==='non')finFilm();else if(b||$('#film').className==='attente')filmer()};
 addEventListener('keydown',e=>{if(filmEnCours&&e.key==='Escape')finFilm()});
 if((!E.film&&ecran==='intro')||location.hash==='#intro')couverture();
